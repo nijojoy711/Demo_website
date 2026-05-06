@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Academy - Welcome to Our School</title>
+    
+    <!-- ===== INTERNAL CSS STYLING ===== -->
+    <style>
+        /* ===== GENERAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ===== HEADER STYLING ===== */
+        header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* ===== NAVIGATION MENU ===== */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== MOBILE MENU TOGGLE ===== */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== SECTION GENERAL STYLING ===== */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .home-banner {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23004da6" width="1200" height="400"/><circle cx="100" cy="100" r="50" fill="%23ffffff" opacity="0.1"/><circle cx="1100" cy="300" r="80" fill="%23ffffff" opacity="0.1"/><path d="M 0 200 Q 300 100 600 200 T 1200 200 L 1200 400 L 0 400 Z" fill="%23ffffff" opacity="0.1"/></svg>');
+            background-size: cover;
+            padding: 4rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .home-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .home-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-btn {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background-color: white;
+        }
+
+        #about h2 {
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        #about p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        #courses {
+            background-color: #f9f9f9;
+        }
+
+        #courses h2 {
+            color: #0066cc;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #0066cc;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-card h3 {
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background-color: white;
+        }
+
+        #contact h2 {
+            color: #0066cc;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== ERROR MESSAGE STYLING ===== */
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #d32f2f;
+            background-color: #ffebee;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0052a3;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN FOR MOBILE ===== */
+        @media (max-width: 768px) {
+            /* Hide traditional menu, show toggle button */
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #0052a3;
+                padding: 1rem 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 1rem;
+                border-radius: 0;
+            }
+
+            .school-name {
+                font-size: 1.3rem;
+            }
+
+            .home-banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .home-banner p {
+                font-size: 0.95rem;
+            }
+
+            #home,
+            #about,
+            #courses,
+            #contact {
+                padding: 2rem 1rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.1rem;
+            }
+
+            nav a {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .home-banner h1 {
+                font-size: 1.5rem;
+            }
+
+            .welcome-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER WITH NAVIGATION ===== -->
+    <header>
+        <div class="header-container">
+            <!-- School name -->
+            <div class="school-name">⭐ Star Academy</div>
+            
+            <!-- Mobile menu toggle button -->
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            
+            <!-- Navigation menu -->
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('about')">About</a></li>
+                    <li><a href="#" onclick="showSection('courses')">Courses</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="active">
+        <div class="home-banner">
+            <h1>Welcome to Star Academy</h1>
+            <p>Discover excellence in education with our world-class programs and dedicated educators.</p>
+            <button class="welcome-btn" onclick="showWelcomeMessage()">Click Me!</button>
+            <p id="welcomeMessage" style="margin-top: 1rem; display: none; font-size: 1.2rem;">
+                🎉 Welcome to our school! We're excited to have you here!
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <h2>About Star Academy</h2>
+        <p>
+            Star Academy is a leading educational institution dedicated to fostering academic excellence 
+            and personal growth. With over 20 years of experience, we have established ourselves as a 
+            premier destination for quality education.
+        </p>
+        <p>
+            Our mission is to provide a comprehensive and innovative educational experience that empowers 
+            students to become confident, creative, and compassionate leaders of tomorrow. We believe in 
+            nurturing not just the intellect, but also the character and values that define successful individuals.
+        </p>
+        <p>
+            Our state-of-the-art facilities, experienced faculty, and student-centric approach make us 
+            the ideal choice for parents seeking quality education for their children. We are committed 
+            to excellence in every aspect of our operations.
+        </p>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses">
+        <h2>Our Courses</h2>
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <h3>📚 Mathematics</h3>
+                <p>
+                    Develop strong mathematical foundations and problem-solving skills. Learn algebra, 
+                    geometry, calculus, and real-world applications in a supportive environment.
+                </p>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <h3>🌍 English Language</h3>
+                <p>
+                    Master communication skills, literature, and writing. Explore classic texts, 
+                    develop critical thinking, and express yourself effectively in English.
+                </p>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+                <h3>🔬 Science</h3>
+                <p>
+                    Explore physics, chemistry, and biology through interactive experiments and 
+                    hands-on learning. Understand the natural world and scientific principles.
+                </p>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="course-card">
+                <h3>💻 Technology</h3>
+                <p>
+                    Learn programming, web development, and digital literacy. Prepare for the 
+                    modern digital world with practical skills and coding experience.
+                </p>
+            </div>
+
+            <!-- Course 5 -->
+            <div class="course-card">
+                <h3>🎨 Arts & Creativity</h3>
+                <p>
+                    Express yourself through art, music, and design. Develop creativity and 
+                    artistic skills while exploring various mediums and techniques.
+                </p>
+            </div>
+
+            <!-- Course 6 -->
+            <div class="course-card">
+                <h3>⚽ Physical Education</h3>
+                <p>
+                    Build strength, endurance, and teamwork through sports and fitness activities. 
+                    Develop healthy habits and sportsmanship values.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+            <!-- Name field -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <div class="error-message" id="nameError">Name is required</div>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address">
+                <div class="error-message" id="emailError">Please enter a valid email</div>
+            </div>
+
+            <!-- Message field -->
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Type your message here..."></textarea>
+                <div class="error-message" id="messageError">Message is required</div>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 Star Academy. All rights reserved. | Designed with ❤️ for education.</p>
+    </footer>
+
+    <!-- ===== INTERNAL JAVASCRIPT ===== -->
+    <script>
+        // ===== NAVIGATION FUNCTIONALITY =====
+        // Get the menu toggle button and navigation menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Add click event listener to toggle mobile menu
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== SECTION SWITCHING FUNCTIONALITY =====
+        /**
+         * Show the selected section and hide all others
+         * @param {string} sectionId - The ID of the section to display
+         */
+        function showSection(sectionId) {
+            // Get all sections
+            const sections = document.querySelectorAll('section');
+            
+            // Hide all sections
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // ===== WELCOME BUTTON FUNCTIONALITY =====
+        /**
+         * Show/hide the welcome message when the button is clicked
+         */
+        function showWelcomeMessage() {
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            if (welcomeMessage.style.display === 'none') {
+                welcomeMessage.style.display = 'block';
+            } else {
+                welcomeMessage.style.display = 'none';
+            }
+        }
+
+        // ===== FORM VALIDATION FUNCTIONALITY =====
+        /**
+         * Validate the contact form
+         * @returns {boolean} - true if form is valid, false otherwise
+         */
+        function validateForm() {
+            // Get form input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Get error message elements
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+            
+            // Get form groups
+            const nameGroup = document.getElementById('name').parentElement;
+            const emailGroup = document.getElementById('email').parentElement;
+            const messageGroup = document.getElementById('message').parentElement;
+            
+            // Reset error states
+            nameError.classList.remove('show');
+            emailError.classList.remove('show');
+            messageError.classList.remove('show');
+            nameGroup.classList.remove('error');
+            emailGroup.classList.remove('error');
+            messageGroup.classList.remove('error');
+            
+            let isValid = true;
+            
+            // Validate name field (not empty)
+            if (name === '') {
+                nameError.classList.add('show');
+                nameGroup.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email field (not empty and valid format)
+            if (email === '') {
+                emailError.textContent = 'Email is required';
+                emailError.classList.add('show');
+                emailGroup.classList.add('error');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.classList.add('show');
+                emailGroup.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate message field (not empty)
+            if (message === '') {
+                messageError.classList.add('show');
+                messageGroup.classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        /**
+         * Check if email is in valid format
+         * @param {string} email - The email to validate
+         * @returns {boolean} - true if email is valid, false otherwise
+         */
+        function isValidEmail(email) {
+            // Regular expression for email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        /**
+         * Handle form submission
+         * @param {Event} event - The form submit event
+         */
+        function handleFormSubmit(event) {
+            // Prevent default form submission behavior
+            event.preventDefault();
+            
+            // Validate the form
+            if (validateForm()) {
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+                
+                // Show success alert
+                alert(`Thank you, ${name}! Your message has been sent successfully.\n\nWe will get back to you at ${email} soon.`);
+                
+                // Reset the form
+                document.getElementById('contactForm').reset();
+            }
+        }
+
+        // ===== SET HOME AS DEFAULT SECTION =====
+        // Show home section when page loads
+        window.addEventListener('load', function() {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
